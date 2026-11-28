@@ -71,7 +71,7 @@ ActionType Input::GetUserAction() const
 	//  ============ GUI in the Design mode ============
 	if ( UI.InterfaceMode == MODE_DESIGN )	
 	{
-		//  Toolbar
+		// [1] If user clicks on the Toolbar
 		if ( y >= 0 && y < UI.ToolBarHeight)
 		{	
 			// Check which Menu item was clicked
@@ -87,6 +87,8 @@ ActionType Input::GetUserAction() const
 			case ITM_ADD_CARD: return ADD_CARD;
 			case ITM_EXIT: return EXIT;
 			case ITM_SWITCH_TO_PLAY_MODE: return TO_PLAY_MODE;
+				/////////ely defto gdeed
+			
 			case ITM_SELECT_CARD: return SELECT_CARD;
 			case ITM_COPY_CARD: return COPY_CARD;
 			case ITM_PASTE_CARD: return PASTE_CARD;
@@ -95,36 +97,37 @@ ActionType Input::GetUserAction() const
 			case ITM_SHUFFLE_CARD: return SHUFFLE_CARD;
 			case ITM_SAVE_GRID: return SAVE_GRID;
 			case ITM_OPEN_GRID: return OPEN_GRID;
+				/////////////////////
 			default: return EMPTY;	// A click on empty place in toolbar
 			}
 		}
 
-		//  grid area
+		// [2] User clicks on the grid area
 		if ( (y >= UI.ToolBarHeight) && (y < UI.height - UI.StatusBarHeight))
 		{
 			return GRID_AREA;	
 		}
 
-		//  status bar
+		// [3] User clicks on the status bar
 		return STATUS;
 	}
 
 	// ============ GUI in the Play mode ============
 	else	
 	{
+		//////////[removed] return TO_DESIGN_MODE;	// just for now ==> This should be updated
 		// [1] If user clicks on the Toolbar
 		if (y >= 0 && y < UI.ToolBarHeight)
 		{
 			int ClickedItemOrder = (x / UI.MenuItemWidth);
 
-			switch (ClickedItemOrder)
-			{
+			switch (ClickedItemOrder){
 			case ITM_ROLL_DICE: return ROLL_DICE;
 			case ITM_INPUT_DICE_VALUE: return INPUT_DICE_VALUE;
 			case ITM_NEW_GAME: return NEW_GAME;
 			case ITM_EXIT_PLAY: return EXIT;
 			case ITM_SWITCH_TO_DESIGN_MODE: return TO_DESIGN_MODE;
-			default: return EMPTY;	// A click on empty place in toolbar
+			default: return EMPTY;	
 			}
 		}
 
@@ -149,15 +152,17 @@ CellPosition Input::GetCellClicked() const
 
 	CellPosition cellPos;
 
-	// Works in both modes (chess cards need cell clicks in play mode)
+	
 	if ( y >= UI.ToolBarHeight && y < (UI.height - UI.StatusBarHeight))
 	{
-		// if x is outside the grid, SetHCell fails and the cell stays (-1,-1)
+		// if x is outside.... SetHCell is out of scope and the cell stays -1,-1
+		////////added
 		if (cellPos.SetHCell(x / UI.CellWidth))
 		{
 			if (!cellPos.SetVCell((y - UI.ToolBarHeight) / UI.CellHeight))
 				cellPos = CellPosition();
 		}
+		///////////
 	}
 
 	return cellPos;
