@@ -71,7 +71,7 @@ ActionType Input::GetUserAction() const
 	//  ============ GUI in the Design mode ============
 	if ( UI.InterfaceMode == MODE_DESIGN )	
 	{
-		// [1] If user clicks on the Toolbar
+		//  Toolbar
 		if ( y >= 0 && y < UI.ToolBarHeight)
 		{	
 			// Check which Menu item was clicked
@@ -99,13 +99,13 @@ ActionType Input::GetUserAction() const
 			}
 		}
 
-		// [2] User clicks on the grid area
+		//  grid area
 		if ( (y >= UI.ToolBarHeight) && (y < UI.height - UI.StatusBarHeight))
 		{
 			return GRID_AREA;	
 		}
 
-		// [3] User clicks on the status bar
+		//  status bar
 		return STATUS;
 	}
 
