@@ -9,15 +9,15 @@ enum ActionType // The actions supported (add more as needed)
 {
 	//  [1] Actions of Design Mode  =========================
 	ADD_CARD,		// Add Card Action	
-	
-	SELECT_CARD,	// Select Card Action
-	COPY_CARD,		// Copy Card Action
+	///// ely defto gdeed
+	SELECT_CARD,	///// select card action
+	COPY_CARD,		///// Copy Card Action
 	PASTE_CARD,		// Paste Card Action
-	DELETE_CARD,	// Delete Card Action
+	DELETE_CARD,	///// Delete Card Action
 	MOVE_CARD,		// Move Card Action
-	SHUFFLE_CARD,	// Shuffle Card Action
-	SAVE_GRID,		// Save Grid Action
-	OPEN_GRID,		// Open Grid Action
+	SHUFFLE_CARD,	///// Shuffle Card Action
+	SAVE_GRID,		///// Save Grid Action
+	OPEN_GRID,		////// Open Grid Action
 
 	EXIT,			// Exit Application
 	TO_PLAY_MODE,	// Go to Play Mode
@@ -26,8 +26,8 @@ enum ActionType // The actions supported (add more as needed)
 
 	ROLL_DICE,		// Roll Dice Action
 
-	INPUT_DICE_VALUE,	// Input Dice Value Action
-	NEW_GAME,			// New Game Action
+	INPUT_DICE_VALUE,	
+	NEW_GAME,			
 
 	TO_DESIGN_MODE,	// Go to Design Mode
 
