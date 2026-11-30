@@ -45,6 +45,9 @@ string Input::GetString(Output *pO) const
 int Input::GetInteger(Output *pO) const 
 {
 
+
+	// Note: stoi(s) converts string s into its equivalent integer (for example, "55" is converted to 55)
+
 	string s = GetString(pO);
 
 	// stoi throws if the string is empty or not a number, so return -1 in that case
@@ -87,6 +90,7 @@ ActionType Input::GetUserAction() const
 			case ITM_ADD_CARD: return ADD_CARD;
 			case ITM_EXIT: return EXIT;
 			case ITM_SWITCH_TO_PLAY_MODE: return TO_PLAY_MODE;
+
 				/////////ely defto gdeed
 			
 			case ITM_SELECT_CARD: return SELECT_CARD;
@@ -115,8 +119,11 @@ ActionType Input::GetUserAction() const
 	// ============ GUI in the Play mode ============
 	else	
 	{
+		// perform checks similar to Design mode checks above for the Play Mode
+		// and return the corresponding ActionType
+
 		//////////[removed] return TO_DESIGN_MODE;	// just for now ==> This should be updated
-		// [1] If user clicks on the Toolbar
+		// If user clicks on the Toolbar
 		if (y >= 0 && y < UI.ToolBarHeight)
 		{
 			int ClickedItemOrder = (x / UI.MenuItemWidth);
@@ -131,14 +138,12 @@ ActionType Input::GetUserAction() const
 			}
 		}
 
-		// [2] User clicks on the grid area
+		// User clicks on the grid area
 		if ((y >= UI.ToolBarHeight) && (y < UI.height - UI.StatusBarHeight))
 		{
 			return GRID_AREA;
 		}
-
-		// [3] User clicks on the status bar
-		return STATUS;
+		else return STATUS; // User clicks on the status bar
 	}
 
 }
@@ -155,6 +160,7 @@ CellPosition Input::GetCellClicked() const
 	
 	if ( y >= UI.ToolBarHeight && y < (UI.height - UI.StatusBarHeight))
 	{
+
 		// if x is outside.... SetHCell is out of scope and the cell stays -1,-1
 		////////added
 		if (cellPos.SetHCell(x / UI.CellWidth))
