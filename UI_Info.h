@@ -3,21 +3,17 @@
 
 #include "CMUgraphicsLib\CMUgraphics.h"
 
-// User Interface information file.
-// This file contains info that is needed by Input and Output classes to
-// handle the user interface
-
 #define NumHorizontalCells 11
 #define NumVerticalCells 9
 #define MaxPlayerCount 4
 
-enum GUI_MODE		// Graphical user interface mode
+enum GUI_MODE		//GUI mode
 {
-	MODE_DESIGN,	// Design mode (startup mode)
-	MODE_PLAY       // Play mode
+	MODE_DESIGN,	//design mode (startup)
+	MODE_PLAY       //play mode
 };
 
-enum DESIGN_MODE_ITEMS // The items of the Design Mode (you should add more items)
+enum DESIGN_MODE_ITEMS //the items of the Design Mode (you should add more items)
 {
 	// Note: Items MUST be ORDERED here as they appear in menu
 	// If you want to change the menu items order, change the order here
@@ -61,42 +57,38 @@ ITM_EXIT_PLAY,
 
 __declspec(selectany) // This line to prevent "redefinition error"
 
-struct UI_Info	// User Interface Info.
+struct UI_Info	//user interface info
 {
 	GUI_MODE InterfaceMode;
 
-	int	width, height,			// Window width and height
-		wx , wy,				// Window starting coordinates
-		StatusBarHeight,		// Status Bar Height
-		ToolBarHeight,			// Tool Bar Height (distance from top of window to bottom line of toolbar)
-		MenuItemWidth;			// Width of each item in toolbar menu
+	int	width, height,		//window width and height
+		wx , wy,			//window starting coordinates
+		StatusBarHeight,	//status bar height
+		ToolBarHeight,		//tool bar height 
+		MenuItemWidth;		//width of each item in toolbar menu
 	
-	int CellHeight;				// Height of 1 CELL
-	int CellWidth;				// Width of 1 CELL
+	int CellHeight;			//height of cell
+	int CellWidth;			//width of cell
 	
-	color MsgColor;				// Messages color (usually used in statusbar)
-	color PlayerInfoColor;		// Players' Info color (used in the toolbar - right-indented)
+	color MsgColor;			//messages color (in statusbar)
+	color PlayerInfoColor;		//players Info color 
 
-	color CellColor_NoCard;		// Cell color if it does not have card
-	color CellColor_HasNormCard;	// Cell color if it has a normal card
-	color CellColor_HasChessCard;	// Cell color if it has a chess card
+	color CellColor_NoCard;	   //cell color if it doesnt have a card
+	color CellColor_HasNormCard;   //cell color if it has a normal card
+	color CellColor_HasChessCard;  //cell color if it has a chess card
 
-	color ToolBarColor;			// Toolbar color (toolbar background)
-	color StatusBarColor;		// Statusbar color (statusbar background)
+	color ToolBarColor;		//toolbar color (background)
+	color StatusBarColor;	//statusbar color (background)
 
-	color GridLineColor;		// Color of the Lines separating adjacent cells is not highlighted
-	color GridHighlightColor;   // Color of the Lines separating adjacent cells if the cell is highlighted
+	color GridLineColor;	//color of lines separating adjcnt cells is not highlighted
+	color GridHighlightColor;   //color of lines separating adjcnt cells if the cell is highlighted
 
-	int CellNumFont;			// Font size of cell numbers
-	color CellNumColor;			// Cell number color
+	int CellNumFont;		//font size of cell numbers
+	color CellNumColor;		//cell number color
 
-	int CardCodeFont;			// Font size of card codes
-	color CardCodeColor;		// Card code color
+	int CardCodeFont;		//font size of card codes
+	color CardCodeColor;	//card code color
 
-	color PlayerColors[MaxPlayerCount];		// Color of each player
+	color PlayerColors[MaxPlayerCount];		//el color bta3 kol player
 
-	///TODO: Add more members if needed
-
-} UI ;	// create a global object UI
-
-#endif
+} UI ;	//create a global object UI
