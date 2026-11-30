@@ -8,7 +8,8 @@
 enum ActionType // The actions supported (add more as needed)
 {
 	//  [1] Actions of Design Mode  =========================
-	ADD_CARD,		// Add Card Action	
+	ADD_CARD,		// Add Card Action
+
 	///// ely defto gdeed
 	SELECT_CARD,	///// select card action
 	COPY_CARD,		///// Copy Card Action
@@ -26,7 +27,7 @@ enum ActionType // The actions supported (add more as needed)
 
 	ROLL_DICE,		// Roll Dice Action
 
-	INPUT_DICE_VALUE,	
+	INPUT_DICE_VALUE,
 	NEW_GAME,			
 
 	TO_DESIGN_MODE,	// Go to Design Mode
