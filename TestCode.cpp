@@ -46,6 +46,7 @@ int main()
 	CellPosition card_nyt (4, 5); // assume card code is : NYT  (chess card),  cellNum 50
 
 
+
 	pOut->DrawCell(card_ldr, "LDR");
 	pOut->DrawCell(card_cel, "CEL");
 	pOut->DrawCell(card_dic, "DIC");
@@ -55,7 +56,8 @@ int main()
 	pOut->PrintMessage("Highlighting cell number 1 and 99,  Click to continue");
 	pIn->GetPointClicked(x,y);	//Wait for any click
 
-	
+
+
 	pOut->DrawCell(card_dic, "DIC", true);
 	pOut->DrawCell(card_cel, "CEL", true);
 
@@ -74,17 +76,6 @@ int main()
 	CellPosition player_pos3 (2, 5);  // cellNum 72
 
 
-	///TODO: Call Function DrawPlayer of Class Ouput Multiple Times
-	///       to draw the following players:
-	///       playerNum (0) with color (PlayerColors[0] defined in UI object) in cell position (player_pos1 declared above) 
-	///       playerNum (1) with color (PlayerColors[1] defined in UI object) in cell position (player_pos1 declared above) 
-	///       playerNum (2) with color (PlayerColors[2] defined in UI object) in cell position (player_pos1 declared above) 
-	///       playerNum (3) with color (PlayerColors[3] defined in UI object) in cell position (player_pos1 declared above) 
-	///       playerNum (0) with color (PlayerColors[0] defined in UI object) in cell position (player_pos2 declared above) 
-	///       playerNum (1) with color (PlayerColors[1] defined in UI object) in cell position (player_pos3 declared above) 
-	///       playerNum (5) with color (PlayerColors[1] defined in UI object) in cell position (player_pos3 declared above) 
-	///       playerNum (-1) with color (PlayerColors[1] defined in UI object) in cell position (player_pos3 declared above) 
-	///       Note that some of the above player positions and player numbers are (INVALID) --> for testing the validation conditions
 
 	pOut->DrawPlayer(player_pos1, 0, UI.PlayerColors[0]);
 	pOut->DrawPlayer(player_pos1, 1, UI.PlayerColors[1]);
@@ -113,7 +104,6 @@ int main()
 	pIn->GetPointClicked(x,y);	//Wait for any click
 
 
-	///TODO: Add code here to 
 	// 1- Call GetInteger Function and receive its returned integer
 	// 2- Print it in the status bar in this format:   You Entered: 116
 	//    (assuming the entered number is 116)
@@ -133,7 +123,6 @@ int main()
 	pIn->GetPointClicked(x,y);	//Wait for any click
 
 
-	///TODO: Add code here to 
 	// 1- Call function GetCellClicked
 	// 2- Print on the status bar the vCell and hCell of the clicked cell
 	// 3- Repeat Step 1 and 2 five times
@@ -157,7 +146,6 @@ int main()
 	pIn->GetPointClicked(x,y);	//Wait for any click
 
 
-	///TODO: Add code here to 
 	// 1- Read a string from the user on the status bar
 	// 2- After reading the string clear the status bar
 	// 3- print on the status bar "You Entered: " then print the string
@@ -186,7 +174,6 @@ int main()
 
 	CellPosition cellpos_1(0, 0);
 
-	///TODO:
 	// 1- Ask user to enter an integer and read it using GetInteger()
 	// 2- Call SetVCell() of cellpos_1 with that integer
 	// 3- Print GetVCell() of cellpos_1 as follows: "Now the vCell = 5" (assuming the entered integer is 5)
@@ -217,7 +204,6 @@ int main()
 	pOut->PrintMessage("4.2- (GetCellNumFromPosition) Test, Click to continue");
 	pIn->GetPointClicked(x,y);	//Wait for any click
 
-	/// TODO:
 	// 1- Read from user two integers representing vCell and hCell
 	// 2- Creates a CellPosition object of them
 	// 3- Use the function GetCellNum() to get the corresponding Cell Number (it used function : GetCellNumFromPosition() inside it)
@@ -241,7 +227,6 @@ int main()
 	pOut->PrintMessage("4.3- (GetCellPositionFromNum) Test, Click to continue");
 	pIn->GetPointClicked(x,y);	//Wait for any click
 
-	/// TODO:
 	// 1- Read from user one integer representing cellNum
 	// 2- Creates a CellPosition object of that integer using that constructor: CellPosition (int cellNum);
 	//   --> it uses the function : GetCellPositionFromNum () inside it
@@ -268,7 +253,6 @@ int main()
 
 	ActionType ActType;
 
-	///TODO:  
 	//You must add a case for EACH action (both Create-Grid mode and Game mode actions)
 	//Add cases for the missing actions below
 	do
@@ -286,10 +270,14 @@ int main()
 
 		case TO_PLAY_MODE:
 
+
+
 			pOut->PrintMessage("Action: TO_PLAY_MODE , Click anywhere");
 			pOut->CreatePlayModeToolBar();
 			pOut->PrintPlayersInfo("P0(100, 3)  P1(100, 3)  P2(100, 3)  P3(100, 3)  |  Curr = P0");
 			break;
+
+
 
 		case SELECT_CARD:
 			pOut->PrintMessage("Action: SELECT_CARD , Click anywhere");
@@ -332,6 +320,8 @@ int main()
 			pOut->PrintMessage("Action: TO_DESIGN_MODE , Click anywhere");
 			pOut->CreateDesignModeToolBar();
 			break;
+
+
 
 		case INPUT_DICE_VALUE:
 			pOut->PrintMessage("Action: INPUT_DICE_VALUE , Click anywhere");
