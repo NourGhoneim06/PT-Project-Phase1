@@ -1,37 +1,78 @@
+#ifndef OUPTUT_H
+#define OUPTUT_H
+
+#include "DEFS.h"
+#include "UI_Info.h"
 #include "CMUgraphicsLib\CMUgraphics.h"
 #include "CellPosition.h"
 
-
+// forward declarations (their includes are in the cpp)
 class Input;
 
-class Output	
+class Output	// The application manager & grid (phase 2) should have a pointer to this class
 {
-private:	
-	window* pWind;
+private:
+
+	window* pWind;	// Pointer to the Graphics Window
+
+	// ========== Some Utility Functions (Private Functions) ==========
+
+	int GetCellStartX(const CellPosition & cellPos) const;	// Gets the X coordinate
+															// of the upper left corner of the passed cellpos
+															//gets x coordinate of the upper left corner of the passed cellposition
+
+	int GetCellStartY(const CellPosition & cellPos) const;	// Gets the Y coordinate
+															// of the upper left corner of the passed cellpos
+															//gets y coordinate of the upper left corner of the passed cellposition
+
+	void DrawCardCode(const CellPosition & cellPos, string cardCode) const;	// Draws the passed card "code"
+																			// in the passed cellpos
+																			//draws the passed card code in the passed cellposition
+
+	void ClearToolBar() const;	// Clears the toolbar by drawing a filled rectangle	//clears the toolbar by drawing a filled rectangle
 
 public:
 
-int GetCellStartX(const CellPosition & cellPos) const;	//gets x coordinate of the upper left corner of the passed cellposition
-	int GetCellStartY(const CellPosition & cellPos) const;	//gets y coordinate of the upper left corner of the passed cellposition
-	void DrawCardCode(const CellPosition & cellPos, string cardCode) const;	//draws the passed card code in the passed cellposition
-	void ClearToolBar() const; //clears the toolbar by drawing a filled rectangle
-	Output(); //constructor
-	window* CreateWind(int, int, int , int) const; //creates the application window
-	Input* CreateInput() const;	//creates a pointer to the Input object	
-	void ClearStatusBar() const; //clears the status bar by drawing a filled rectangle
-	void ClearGridArea() const;	 //draws an empty grid (horizontal and vertical lines with empty cells)
-	void CreateDesignModeToolBar() const; //creates the design mode toolbar with all its menu icons
-	void CreatePlayModeToolBar() const;	 //creates the play mode toolbar with all its menu icons
-	void PrintMessage(string msg) const; //prints a message on Status bar
-	void PrintPlayersInfo(string info);	 //prints players info on the right side of the toolbar
-	void DrawCell(const CellPosition & cellpos, string cardCode="", bool highlighted=false) const;	
+	Output();	// A Constructor for any needed initializations	//constructor
+
+	window* CreateWind(int, int, int , int) const; // Creates the application window	//creates the application window
+
+	Input* CreateInput() const;	// Creates a pointer to the Input object	//creates a pointer to the Input object
+
+	// ========== User Interface Functions ==========
+
+	void ClearStatusBar() const;	// Clears the status bar by drawing a filled rectangle	//clears the status bar by drawing a filled rectangle
+	void ClearGridArea() const;	    // Draws an empty grid (horizontal and vertical lines with empty cells)	//draws an empty grid (horizontal and vertical lines with empty cells)
+
+	void CreateDesignModeToolBar() const;	// Creates the Design mode toolbar with all its menu icons	//creates the design mode toolbar with all its menu icons
+
+	void CreatePlayModeToolBar() const;		// Creates the Play mode toolbar with all its menu icons	//creates the play mode toolbar with all its menu icons
+
+	void PrintMessage(string msg) const;	// Prints a message on Status bar	//prints a message on Status bar
+
+	void PrintPlayersInfo(string info);		// Prints players' info on the right-side of the toolbar	//prints players info on the right side of the toolbar
+
+	// ========== Game Drawing Functions ==========
+
+	void DrawCell(const CellPosition & cellpos, string cardCode="", bool highlighted=false) const;
+														// Draws Cell Rectangle with Cell Number
+														// and Card Code (if any), cardNum="" means no Card
+														// if highlighted, the cell border line changes
 	//draws cell rectangle with cell number and card code (if any), cardNum="" means no card if highlighted, the cell border line changes
 
-	void DrawPlayer(const CellPosition & cellPos, int playerNum, color playerColor) const;  
+
+	void DrawPlayer(const CellPosition & cellPos, int playerNum, color playerColor) const;
+	                                                // Draws "Player Circle" filled with the passed color
+													// "playerNum" parameter is used for locating the circle
+													// ** Players' Circles Locations depending on "playerNum" is as follows: **
+													//    Player_0   player_pos1
+													//    Player_2   Player_3
 	//draws "player circle" filled with the passed color "playerNum" parameter is used for locating the circle * Players' Circles Locations depending on "playerNum" is as follows: *
 	//  Player_0   player_pos1
 	//  Player_2   Player_3
 
 
-	~Output();	//destructor
+	~Output();	// A Destructor for any needed deallocations	//destructor
 };
+
+#endif
