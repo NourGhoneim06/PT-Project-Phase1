@@ -59,6 +59,7 @@ __declspec(selectany) // This line to prevent "redefinition error"
 
 struct UI_Info	//user interface info
 {
+//////AHMED
 	GUI_MODE InterfaceMode;
 
 	int	width, height,		//window width and height
