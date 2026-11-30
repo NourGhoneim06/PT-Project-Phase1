@@ -20,7 +20,7 @@ enum DESIGN_MODE_ITEMS //the items of the Design Mode (you should add more items
 
 	ITM_ADD_CARD,
 ///TODO: Add more items names here
-//////////////new thing added by nour
+//////////////new thing added by AHMED
 
 	ITM_SELECT_CARD,
 	ITM_COPY_CARD,
@@ -44,11 +44,11 @@ enum PLAY_MODE_ITEMS // The items of the Play Mode (you should add more items)
 	// If you want to change the menu items order, change the order here
 
 	ITM_ROLL_DICE,
-//////////////nour
+//////////AHMED
 	ITM_INPUT_DICE_VALUE,
 	ITM_NEW_GAME,
 ITM_EXIT_PLAY,
-///////////nour
+///////////AHMEd
 	ITM_SWITCH_TO_DESIGN_MODE,
 
 	PLAY_ITM_COUNT		// no. of items ==> This should be the last line in this enum
