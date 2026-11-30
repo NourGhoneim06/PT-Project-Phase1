@@ -26,8 +26,9 @@ CellPosition::CellPosition (int cellNum)
 												//                   to the data members (vCell and hCell)
 }
 
-bool CellPosition::SetVCell(int v) 
+bool CellPosition::SetVCell(int v)
 {
+
 	if (v >= 0 && v < NumVerticalCells)
 	{
 		vCell = v;
@@ -39,6 +40,7 @@ bool CellPosition::SetVCell(int v)
 
 bool CellPosition::SetHCell(int h)
 {
+
 	if (h >= 0 && h < NumHorizontalCells)
 	{
 		hCell = h;
@@ -58,8 +60,9 @@ int CellPosition::HCell() const
 	return hCell;
 }
 
-bool CellPosition::IsValidCell() const 
+bool CellPosition::IsValidCell() const
 {
+
 	if (vCell >= 0 && vCell < NumVerticalCells && hCell >= 0 && hCell < NumHorizontalCells)
 		return true;
 	return false;
@@ -78,6 +81,7 @@ int CellPosition::GetCellNumFromPosition(const CellPosition & cellPosition)
 	// this is a static function (do NOT need a calling object so CANNOT use the data members of the calling object, vCell&hCell)
 	// just define an integer that represents cell number and calculate it using the passed cellPosition then return it
 
+
 	if (!cellPosition.IsValidCell())
 		return -1;
 
@@ -92,6 +96,10 @@ CellPosition CellPosition::GetCellPositionFromNum(int cellNum)
 
 	CellPosition position;
 
+
+	// Note: use the passed cellNum to set the vCell and hCell of the "position" variable declared inside the function
+	//       I mean: position.SetVCell(...) and position.SetHCell(...) then return it
+
 	if (cellNum < 1 || cellNum > NumVerticalCells * NumHorizontalCells)
 		return position;
 
@@ -104,6 +112,9 @@ CellPosition CellPosition::GetCellPositionFromNum(int cellNum)
 
 void CellPosition::AddCellNum (int addedNum)
 {
+
+	// Note: this function updates the data members (vCell and hCell) of the calling object
+
 	if (!IsValidCell())
 		return;
 
