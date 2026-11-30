@@ -3,7 +3,6 @@
 
 Output::Output()
 {
-	/////AHMED
 	UI.InterfaceMode = MODE_DESIGN;
     //widths and heights
 	UI.StatusBarHeight =60;
@@ -117,17 +116,20 @@ void Output::ClearGridArea() const
 
 void Output::CreateDesignModeToolBar() const
 {
+		/////AHMED
 	UI.InterfaceMode = MODE_DESIGN;
 
 	ClearToolBar(); //3shan mn3mlsh draw fo2 el icons bta3t el mode el tany lma nswitch 
 	//awl haga prepare list mn images le kol item fe el menu 3shan ncontrol el order bta3 el images,  n3melohom reorder fe UI_Info.h b3den enum DESIGN_MODE_ITEMS
 	//lazem kol el imgaes tkon .jpg
-	string MenuItemImages[PLAY_ITM_COUNT];
-	MenuItemImages[ITM_ROLL_DICE] = "images\\Menu_Dice.jpg";
-	MenuItemImages[ITM_SWITCH_TO_DESIGN_MODE] = "images\\Menu_SwitchToGrid.jpg";
-	MenuItemImages[ITM_INPUT_DICE_VALUE] = "images\\Menu_InputDice.jpg";
-	MenuItemImages[ITM_NEW_GAME] = "images\\Menu_NewGame.jpg";
-	MenuItemImages[ITM_EXIT_PLAY] = "images\\Menu_Exit.jpg";
+MenuItemImages[ITM_SELECT_CARD] = "images\\Menu_SelectCard.jpg";
+MenuItemImages[ITM_COPY_CARD] = "images\\Menu_CopyCard.jpg";
+MenuItemImages[ITM_PASTE_CARD] = "images\\Menu_PasteCard.jpg";
+MenuItemImages[ITM_DELETE_CARD] = "images\\Menu_DeleteCard.jpg";
+MenuItemImages[ITM_MOVE_CARD] = "images\\Menu_MoveCard.jpg";
+MenuItemImages[ITM_SHUFFLE_CARD] = "images\\Menu_ShuffleCard.jpg";
+MenuItemImages[ITM_SAVE_GRID] = "images\\Menu_SaveGrid.jpg";
+MenuItemImages[ITM_OPEN_GRID] = "images\\Menu_OpenGrid.jpg";
 
 	//draw menu item kol wa7da lwa7deeha
 	for(int i=0; i < DESIGN_ITM_COUNT; i++){
@@ -137,6 +139,7 @@ void Output::CreateDesignModeToolBar() const
 
 void Output::CreatePlayModeToolBar() const
 {
+		/////AHMED
 	UI.InterfaceMode = MODE_PLAY;
 	ClearToolBar();
 	string MenuItemImages[PLAY_ITM_COUNT];
@@ -180,7 +183,9 @@ void Output::PrintPlayersInfo(string info)
 
 void Output::DrawCell(const CellPosition & cellPos, string cardCode, bool highlighted) const
 {
+	/////AHMED
 if(cellPos.IsValidCell() == false){
+	//lazem n3mel di 3shan mngherha haykoon fi ivalid cell fi negative position aw show cell num will give out -1
 	return;
 }
 	//ngeeb el cell number w el x w y bta3t el upper left corner
