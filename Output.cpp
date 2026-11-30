@@ -3,6 +3,7 @@
 
 Output::Output()
 {
+	/////AHMED
 	UI.InterfaceMode = MODE_DESIGN;
     //widths and heights
 	UI.StatusBarHeight =60;
