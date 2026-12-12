@@ -26,7 +26,13 @@ public:
 	void SetLives(int lives);		// A setter for the lives
 	int GetLives() const;			// a getter for the lives
 
-	///TODO: You can add setters and getters for data members here (if needed)
+	/////////ely defto gdeed
+	void SetHealth(int health);		///// bt5ly el health mn 0 l 100
+	int GetHealth() const;
+	int GetPlayerNum() const;
+	int GetJustRolledDiceNum() const;	///// el MOV card m7tagaha
+	bool IsDead() const;				////// lives = 0
+	/////////////////////
 
 	// ====== Drawing Functions ======
 
@@ -37,8 +43,12 @@ public:
 	// ====== Game Functions ======
 
 	void Move(Grid * pGrid, int diceNumber);	// Moves the Player with the passed diceNumber 
-	                                            // and Applies the card's effect (if any) of the destination cell 
-	
+	                                            // and Applies the card's effect (if any) of the destination cell
+
+	/////////ely defto gdeed
+	void Kill(Grid * pGrid);	///// lives-- w health = 100 w yrg3 cell 1
+	/////////////////////
+
 	void AppendPlayerInfo(string & playersInfo) const; // Appends player's info to the input string, 
 	                                                   // for example: P0(health, lives)
 
