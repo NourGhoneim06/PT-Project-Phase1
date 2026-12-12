@@ -31,7 +31,12 @@ public:
 	                            // If the cell already contains a card, it does NOT add the object and returns false 
 
 	Card * GetCard() const;     // A getter for pCard of the cell
-	
+
+	/////////ely defto gdeed
+	void SetHighlighted(bool highlighted);	///// select card w el chess range
+	bool IsHighlighted() const;
+	/////////////////////
+
 	// ======= Drawing Functions ======= 
 
 	void Draw(Output* pOutput) const;	// Draws the Cell either has Card or No Card 
