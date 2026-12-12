@@ -127,6 +127,25 @@ Player * Grid::GetCurrentPlayer() const
 	return playerList[currPlayerNumber];
 }
 
+/////////ely defto gdeed
+Player * Grid::GetPlayerInCell(const CellPosition & pos, Player * except) const
+{
+	if (!pos.IsValidCell())
+		return nullptr;
+
+	Cell * c1 = cellList[pos.VCell()][pos.HCell()];
+	for (int i = 0; i < MaxPlayerCount;i++)
+	{
+		if (playerList[i] != except && playerList[i]->GetCell() == c1) {
+			return playerList[i];
+		}
+	}
+
+	return nullptr;
+
+}
+/////////////////////
+
 // ========= User Interface Functions =========
 
 
