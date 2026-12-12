@@ -8,13 +8,28 @@ Cell::Cell(const CellPosition & pos) : position(pos)
 {
 	// initializes the data members (position & pCard)
 	pCard = NULL;
+	highlighted = false;	///// kan msh mt3mlo initialize
 }
 
 Cell::Cell(int v, int h) : position(v, h)
 {
 	// initializes the data members (position & pCard)
 	pCard = NULL;
+	highlighted = false;
 }
+
+/////////ely defto gdeed
+void Cell::SetHighlighted(bool highlighted)
+{
+	this->highlighted = highlighted;
+}
+
+bool Cell::IsHighlighted() const
+{
+	return highlighted;
+
+}
+/////////////////////
 
 
 // ======= Setters and Getters Functions ======= 
