@@ -8,6 +8,7 @@ Player::Player(Cell * pCell, int playerNum) : lives(3), health(100), playerNum(p
 	this->pCell = pCell;
 
 	// Make all the needed initialization or validations
+	justRolledDiceNum = 0;	///// lsa m3mlsh roll
 }
 
 // ====== Setters and Getters ======
@@ -25,6 +26,10 @@ Cell* Player::GetCell() const
 void Player::SetLives(int lives)
 {
 	// Make any needed validations
+	if (lives < 0)
+		lives = 0;
+	if (lives > 3)
+		lives = 3;		////// el lives mn 0 l 3 bs
 	this->lives = lives;
 }
 
@@ -33,14 +38,45 @@ int Player::GetLives() const
 	return lives;
 }
 
+/////////ely defto gdeed
+void Player::SetHealth(int health)
+{
+	if (health < 0)
+		health = 0;
+	if (health > 100)
+		health = 100;
+	this->health = health;
+
+}
+
+int Player::GetHealth() const
+{
+	return health;
+}
+
+int Player::GetPlayerNum() const
+{
+	return playerNum;
+}
+
+int Player::GetJustRolledDiceNum() const
+{
+	return justRolledDiceNum;
+}
+
+bool Player::IsDead() const
+{
+	return lives == 0;
+}
+/////////////////////
+
 // ====== Drawing Functions ======
 
 void Player::Draw(Output* pOutput) const
 {
 	color playerColor = UI.PlayerColors[playerNum];
 
-
-	///TODO: use the appropriate output function to draw the player with "playerColor"
+	pOutput->DrawPlayer(pCell->GetCellPosition(), playerNum, playerColor);
 
 }
 
@@ -50,15 +86,13 @@ void Player::ClearDrawing(Output* pOutput) const
 
 	color cellColor;
 
+	Card* c1 = pCell->GetCard();
+	if (c1 != nullptr)
+		cellColor = c1->GetCellColor();		///// virtual: normal aw chess mn 8er dynamic_cast
+	else
+		cellColor = UI.CellColor_NoCard;
 
-	///TODO: Use UI.CellColor_NoCard, UI.CellColor_HasNormCard, UI.CellColor_HasChessCard 
-	//       appropriately to set the cellColor variable. 
-	//       You will use pCell->GetCard() of class Cell and GetCellColor() of class Card
-	//       (Note: NO need for the dynamic_cast here to know the color, 
-	//              the virtual GetCellColor() performs the operation)
-	
-	
-	///TODO: use the appropriate output function to draw the player with "cellColor" (to clear it)
+	pOutput->DrawPlayer(pCell->GetCellPosition(), playerNum, cellColor);
 
 }
 
@@ -66,30 +100,61 @@ void Player::ClearDrawing(Output* pOutput) const
 
 void Player::Move(Grid * pGrid, int diceNumber)
 {
+	/////////ely defto gdeed
+	if (IsDead())
+		return;		///// el mayet mbyl3bsh
 
-	///TODO: Implement this function as mentioned in the guideline steps (numbered below) below
-
-
-	// == Here are some guideline steps (numbered below) to implement this function ==
-	
 	// 1- Set the justRolledDiceNum with the passed diceNumber, this data is used in some cards
+	justRolledDiceNum = diceNumber;
 
 	// 2- Get the player current cell position, say "position", and add to it the diceNumber to update it with the new position
-	//    Using the appropriate function of CellPosition class
+	CellPosition position = pCell->GetCellPosition();
+	int newNum = position.GetCellNum() + diceNumber;
 
-	// 3- Use pGrid->UpdatePlayerCell() func to Update player's cell POINTER (pCell) with the cell in the passed "position" (the updated one)
-	//    the importance of this function is that it Updates the pCell pointer of the player and Draws it in the new position
+	if (newNum > 100) {
+		pGrid->PrintErrorMessage("P" + to_string(playerNum) + ": the roll exceeds 100, you will not move. Click to continue ...");
+		return;		////// el roll ely ytl3 bra 100 byt4al
+	}
+
+	if (newNum == 100)
+	{
+		///// 100 = 5atwa b3d a5er cell (99) => keda ksb
+		pGrid->UpdatePlayerCell(this, CellPosition(99));
+		pGrid->SetEndGame(true);
+		pGrid->PrintErrorMessage("P" + to_string(playerNum) + " is the winner! Click to continue ...");
+		return;
+	}
+
+	position.AddCellNum(diceNumber);
 
 	// 4- If the destination cell of the move contains another existing player, kill the existing player (Collision Rule)
+	Player* p1 = pGrid->GetPlayerInCell(position, this);
+	if (p1 != nullptr && position.GetCellNum() != 1)	///// cell 1 bs ely tsh5l aktr mn player
+		p1->Kill(pGrid);
+
+	// 3- Use pGrid->UpdatePlayerCell() func to Update player's cell POINTER (pCell) with the cell in the passed "position" (the updated one)
+	pGrid->UpdatePlayerCell(this, position);
 
 	// 5- Apply() the card of the reached destination cell (if any)
-
-	// 6- Check if the player reached the end cell of the whole game, and if yes, Set end game with true: pGrid->SetEndGame(true)
-
-
-	// NOTE: the above guidelines are the main ones but not a complete set (You may need to add more steps).
+	Card* c1 = pCell->GetCard();
+	if (c1 != nullptr)
+		c1->Apply(pGrid, this);		///// virtual: kol card t3ml el apply bta3ha
+	/////////////////////
 
 }
+
+/////////ely defto gdeed
+void Player::Kill(Grid * pGrid)
+{
+	if (IsDead())
+		return;
+
+	lives--;
+	health = 100;
+	pGrid->UpdatePlayerCell(this, CellPosition(1));		///// yrg3 cell 1 (w lw lives b2t 0 yfdl feha)
+
+}
+/////////////////////
 
 void Player::AppendPlayerInfo(string & playersInfo) const
 {
