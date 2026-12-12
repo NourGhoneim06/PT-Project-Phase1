@@ -9,6 +9,28 @@ Card_LDR::~Card_LDR(void)
 {
 }
 
+/////////ely defto gdeed
+Card* Card_LDR::Clone() const
+{
+	return new Card_LDR(*this);	///// nos5a b nfs el rows w id gdeed
+}
+
+void Card_LDR::Save(ofstream &OutFile)
+{
+	Card::Save(OutFile);
+	OutFile << " " << rows << endl;
+	
+}
+
+void Card_LDR::Load(ifstream &Infile)
+{
+	int r;
+	Infile >> r;
+	SetRows(r);
+
+}
+/////////////////////
+
 void Card_LDR::SetRows(int rows)
 {
 	///TOODO: Make any needed validations (if any)
