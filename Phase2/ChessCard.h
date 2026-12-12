@@ -14,10 +14,12 @@ public:
 
 	virtual	color GetCellColor(); // Returns the cell background color of the card type
 
-	///TODO: decide the parent virtual functions to override here (if any)
+	/////////ely defto gdeed
+	virtual void Save(ofstream &OutFile);	///// el chess cards mlhash inputs f btsave el gz2 el moshtrk w endl bs
 
-	///TODO: Add the NEW VIRTUAL FUNCTIONS needed for Chess Cards 
+	virtual bool IsInRange(const CellPosition & cell) const = 0;	///// kol chess card t2ol el cell de f el range bta3ha wala la
+																	////// (mn 8er el cell bta3t el card nfsaha)
+	/////////////////////
 
 	virtual ~ChessCard();
 };
-
