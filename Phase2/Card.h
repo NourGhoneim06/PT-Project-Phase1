@@ -4,6 +4,7 @@
 #include "CellPosition.h"
 #include <string>
 using namespace std;
+#include <fstream>	///// 3shan el save w el load
 
 // Base Class of All Types of Cards
 // Note: We will make each type of Card in a separate class because:
@@ -15,8 +16,21 @@ protected:
 
 	string cardCode; // A string representing the card code
 
+	/////////ely defto gdeed
+	int cardID;			  ///// kol card leha id unique
+	static int lastID;	  ////// a5er id et3ml (static msh global)
+
+	Card(const Card & other);	///// copy constructor by3ml id gdeed lel nos5a (copy/paste)
+	/////////////////////
+
 public:
 	Card(const CellPosition & pos);   // A Constructor for card that takes the cell position of it
+
+	/////////ely defto gdeed
+	int GetCardID() const;
+	void SetCardID(int id);			   //// mostkhdma fel open
+	void SetPosition(const CellPosition & pos);	  ///// mostkhdma fel move w el shuffle w el paste
+	/////////////////////
 
 	CellPosition GetPosition() const; // The getter of position
 
@@ -29,8 +43,6 @@ public:
 
 	// ============ Virtual Functions ============
 
-	///TODO: For each of the following virtual functions, decide if it should be [ pure ] virtual or not
-
 	virtual void ReadCardInputs(Grid * pGrid);   // It reads the "design-mode" parameters specific for each Card Type
 	                                             // It is a virtual function (implementation depends on Card Type)
 
@@ -42,12 +54,17 @@ public:
 	// The following functions are examples of what should be supported by the Card class
 	// They should be overridden appropriately by each inherited class
 
-	///TODO: Decide the parameters that you should pass to each function ====	
-	
-	//virtual void Save(ofstream &OutFile) = 0;	// Saves the GameObject parameters to the file
-	//virtual void Load(ifstream &Infile) = 0;	// Loads and Reads the GameObject parameters from the file
+	virtual void Save(ofstream &OutFile);	// Saves the GameObject parameters to the file
+	///// msh pure: el card bt save "ID Code CellNum" w kol card t3ml override w tzwd el inputs bta3tha w endl
+
+	virtual void Load(ifstream &Infile);	// Loads and Reads the GameObject parameters from the file
+	///// msh pure: el open by2ra ID w Type w CellNum, w Load by2ra el card inputs bs (lw mfee4 msh bt3ml 7aga)
 
 	virtual	color GetCellColor() = 0; // Returns the cell background color of the card type
+
+	/////////ely defto gdeed
+	virtual Card* Clone() const = 0;	///// btrg3 nos5a gdeda mn nfs el no3 (copy/paste) mn 8er dynamic_cast
+	/////////////////////
 
 	virtual ~Card(); // A Virtual Destructor
 };
