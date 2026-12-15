@@ -34,6 +34,11 @@ public:
 	CellPosition GetCellClicked() const; // Wait for a Mouse Click and Gets the CellPosition of it (VCell and HCell)
 										 // If the click is NOT on a cellposition, (-1,-1) is returned
 										 // This function is like GetPointClicked but returns Cell Position NOT Real Coordinates
+
+	/////////ely defto gdeed
+	bool GetCellClickedOrQuit(CellPosition & cell) const;	///// tstna click 3la cell aw 'q'
+															////// btrg3 false lw das q (mostkhdma fel select card)
+	/////////////////////
 };
 
 #endif
