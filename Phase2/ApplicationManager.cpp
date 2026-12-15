@@ -3,6 +3,7 @@
 #include "Grid.h"
 #include "AddCardAction.h"
 #include "RollDiceAction.h"
+///TODO: Add #include for all action types
 
 /////////ely defto gdeed
 #include "SelectCardAction.h"
@@ -134,6 +135,7 @@ void ApplicationManager::ExecuteAction(ActionType ActType)
 
 
 
+		///TODO: Add a case for EACH Action type in the Design mode or Play mode
 	case STATUS:	// a click on the status bar ==> no action
 		return;
 	}
