@@ -53,6 +53,7 @@ CellPosition Card::GetPosition() const
 
 void Card::SetCardCode(string ccode)
 {
+	///TOODO: Make any needed validations (if any)
 	cardCode = ccode;
 }
 
