@@ -13,6 +13,7 @@ public:
 	// ============ Virtual Functions ============
 
 	virtual	color GetCellColor(); // Returns the cell background color of the card type
+	///TODO: decide the parent virtual functions to override here (if any)
 
 	/////////ely defto gdeed
 	virtual void Save(ofstream &OutFile);	///// el chess cards mlhash inputs f btsave el gz2 el moshtrk w endl bs
@@ -29,5 +30,6 @@ public:
 
 	/////////////////////
 
+	///TODO: Add the NEW VIRTUAL FUNCTIONS needed for Chess Cards 
 	virtual ~ChessCard();
 };
