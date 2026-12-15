@@ -4,7 +4,20 @@
 #include "AddCardAction.h"
 #include "RollDiceAction.h"
 
-///TODO: Add #include for all action types
+/////////ely defto gdeed
+#include "SelectCardAction.h"
+#include "CopyCardAction.h"
+#include "PasteCardAction.h"
+#include "DeleteCardAction.h"
+#include "MoveCardAction.h"
+#include "ShuffleCardAction.h"
+#include "SaveGridAction.h"
+#include "OpenGridAction.h"
+#include "InputDiceValueAction.h"
+#include "NewGameAction.h"
+#include "SwitchToPlayModeAction.h"
+#include "SwitchToDesignModeAction.h"
+/////////////////////
 
 ApplicationManager::ApplicationManager()
 {
@@ -65,7 +78,7 @@ void ApplicationManager::ExecuteAction(ActionType ActType)
 		break;
 
 	case TO_PLAY_MODE:
-		pOutput->CreatePlayModeToolBar(); // temporary till you made its action class (CHANGE THIS LATTER)
+		pAct = new SwitchToPlayModeAction(this);
 		break;
 
 	case ROLL_DICE:
@@ -74,12 +87,50 @@ void ApplicationManager::ExecuteAction(ActionType ActType)
 		break;
 
 	case TO_DESIGN_MODE:
-		pOutput->CreateDesignModeToolBar(); // temporary till you made its action class (CHANGE THIS LATTER)
+		pAct = new SwitchToDesignModeAction(this);
 		break;
 
-		
+	/////////ely defto gdeed
+	case SELECT_CARD:
+		pAct = new SelectCardAction(this);
+		break;
 
-		///TODO: Add a case for EACH Action type in the Design mode or Play mode
+	case COPY_CARD:
+		pAct = new CopyCardAction(this);
+		break;
+
+	case PASTE_CARD:
+		pAct = new PasteCardAction(this);
+		break;
+
+	case DELETE_CARD:
+		pAct = new DeleteCardAction(this);
+		break;
+
+	case MOVE_CARD:
+		pAct = new MoveCardAction(this);
+		break;
+
+	case SHUFFLE_CARD:
+		pAct = new ShuffleCardAction(this);
+		break;
+
+	case SAVE_GRID:
+		pAct = new SaveGridAction(this);
+		break;
+
+	case OPEN_GRID:
+		pAct = new OpenGridAction(this);
+		break;
+
+	case INPUT_DICE_VALUE:
+		pAct = new InputDiceValueAction(this);
+		break;
+
+	case NEW_GAME:
+		pAct = new NewGameAction(this);
+		break;
+	/////////////////////
 
 
 
