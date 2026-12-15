@@ -86,6 +86,7 @@ bool Player::GetSkipNextTurn() const
 void Player::Draw(Output* pOutput) const
 {
 	color playerColor = UI.PlayerColors[playerNum];
+	///TODO: use the appropriate output function to draw the player with "playerColor"
 
 	pOutput->DrawPlayer(pCell->GetCellPosition(), playerNum, playerColor);
 
@@ -96,6 +97,7 @@ void Player::ClearDrawing(Output* pOutput) const
 	// To remove the player from cell, draw the player circle with the cell background color
 
 	color cellColor;
+	///TODO: Use UI.CellColor_NoCard, UI.CellColor_HasNormCard, UI.CellColor_HasChessCard 
 
 	Card* c1 = pCell->GetCard();
 	if (c1 != nullptr)
@@ -103,6 +105,7 @@ void Player::ClearDrawing(Output* pOutput) const
 	else
 		cellColor = UI.CellColor_NoCard;
 
+	///TODO: use the appropriate output function to draw the player with "cellColor" (to clear it)
 	pOutput->DrawPlayer(pCell->GetCellPosition(), playerNum, cellColor);
 
 }
@@ -111,6 +114,7 @@ void Player::ClearDrawing(Output* pOutput) const
 
 void Player::Move(Grid * pGrid, int diceNumber)
 {
+	///TODO: Implement this function as mentioned in the guideline steps (numbered below) below
 	/////////ely defto gdeed
 	if (IsDead())
 		return;		///// el mayet mbyl3bsh
