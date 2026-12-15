@@ -9,6 +9,7 @@ Player::Player(Cell * pCell, int playerNum) : lives(3), health(100), playerNum(p
 
 	// Make all the needed initialization or validations
 	justRolledDiceNum = 0;	///// lsa m3mlsh roll
+	skipNextTurn = false;
 }
 
 // ====== Setters and Getters ======
@@ -67,6 +68,16 @@ int Player::GetJustRolledDiceNum() const
 bool Player::IsDead() const
 {
 	return lives == 0;
+}
+
+void Player::SetSkipNextTurn(bool skip)
+{
+	skipNextTurn = skip;
+}
+
+bool Player::GetSkipNextTurn() const
+{
+	return skipNextTurn;
 }
 /////////////////////
 
@@ -127,18 +138,8 @@ void Player::Move(Grid * pGrid, int diceNumber)
 
 	position.AddCellNum(diceNumber);
 
-	// 4- If the destination cell of the move contains another existing player, kill the existing player (Collision Rule)
-	Player* p1 = pGrid->GetPlayerInCell(position, this);
-	if (p1 != nullptr && position.GetCellNum() != 1)	///// cell 1 bs ely tsh5l aktr mn player
-		p1->Kill(pGrid);
-
-	// 3- Use pGrid->UpdatePlayerCell() func to Update player's cell POINTER (pCell) with the cell in the passed "position" (the updated one)
-	pGrid->UpdatePlayerCell(this, position);
-
-	// 5- Apply() the card of the reached destination cell (if any)
-	Card* c1 = pCell->GetCard();
-	if (c1 != nullptr)
-		c1->Apply(pGrid, this);		///// virtual: kol card t3ml el apply bta3ha
+	// 3- Update player's cell  +  4- Collision Rule  +  5- Apply() the card of the destination cell (if any)
+	MoveTo(pGrid, position, true);		///// kolo gwa MoveTo
 	/////////////////////
 
 }
@@ -152,6 +153,36 @@ void Player::Kill(Grid * pGrid)
 	lives--;
 	health = 100;
 	pGrid->UpdatePlayerCell(this, CellPosition(1));		///// yrg3 cell 1 (w lw lives b2t 0 yfdl feha)
+
+}
+
+void Player::MoveTo(Grid * pGrid, const CellPosition & pos, bool applyCard)
+{
+	if (IsDead() || !pos.IsValidCell())
+		return;
+
+	// If the destination cell contains another existing player, kill the existing player (Collision Rule)
+	Player* p1 = pGrid->GetPlayerInCell(pos, this);
+	if (p1 != nullptr && pos.GetCellNum() != 1)	///// cell 1 bs ely tsh5l aktr mn player
+		p1->Kill(pGrid);
+
+	pGrid->UpdatePlayerCell(this, pos);
+
+	if (applyCard) {
+		Card* c1 = pCell->GetCard();
+		if (c1 != nullptr)
+			c1->Apply(pGrid, this);		///// virtual: kol card t3ml el apply bta3ha
+	}
+
+}
+
+void Player::Reset(Grid * pGrid)
+{
+	lives = 3;
+	health = 100;
+	justRolledDiceNum = 0;
+	skipNextTurn = false;
+	pGrid->UpdatePlayerCell(this, CellPosition(1));
 
 }
 /////////////////////
