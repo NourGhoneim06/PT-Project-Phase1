@@ -44,6 +44,7 @@ string Input::GetString(Output *pO) const
 
 int Input::GetInteger(Output *pO) const 
 {
+	///TODO: implement the GetInteger function as described in Input.h file 
 
 
 	// Note: stoi(s) converts string s into its equivalent integer (for example, "55" is converted to 55)
@@ -90,6 +91,7 @@ ActionType Input::GetUserAction() const
 			case ITM_ADD_CARD: return ADD_CARD;
 			case ITM_EXIT: return EXIT;
 			case ITM_SWITCH_TO_PLAY_MODE: return TO_PLAY_MODE;
+			///TODO: Add cases for the other items of Design Mode
 
 				/////////ely defto gdeed
 			
@@ -119,6 +121,7 @@ ActionType Input::GetUserAction() const
 	// ============ GUI in the Play mode ============
 	else	
 	{
+		///TODO:
 		// perform checks similar to Design mode checks above for the Play Mode
 		// and return the corresponding ActionType
 
@@ -156,6 +159,7 @@ CellPosition Input::GetCellClicked() const
 	pWind->WaitMouseClick(x, y);	// Get the coordinates of the user click
 
 	CellPosition cellPos;
+			///TODO: SetHCell and SetVCell of the object cellPost appropriately
 
 	
 	if ( y >= UI.ToolBarHeight && y < (UI.height - UI.StatusBarHeight))
