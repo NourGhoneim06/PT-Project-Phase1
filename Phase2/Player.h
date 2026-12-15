@@ -13,7 +13,9 @@ class Player
 	int lives;	     	   // current number of player lives
 	int health;		       // current value of player's health
 	int justRolledDiceNum; // the current dice number which is just rolled by the player
-	
+
+	bool skipNextTurn;	   ///// el DIC card (skip) bt5leeh y3ady el door el gay
+
 public:
 
 	Player(Cell * pCell, int playerNum); // Constructor making any needed initializations
@@ -32,6 +34,8 @@ public:
 	int GetPlayerNum() const;
 	int GetJustRolledDiceNum() const;	///// el MOV card m7tagaha
 	bool IsDead() const;				////// lives = 0
+	void SetSkipNextTurn(bool skip);
+	bool GetSkipNextTurn() const;
 	/////////////////////
 
 	// ====== Drawing Functions ======
@@ -47,6 +51,10 @@ public:
 
 	/////////ely defto gdeed
 	void Kill(Grid * pGrid);	///// lives-- w health = 100 w yrg3 cell 1
+
+	void MoveTo(Grid * pGrid, const CellPosition & pos, bool applyCard);	///// el cards bt7rk beha el player l cell mo3yna
+																			////// (fiha el collision w lw applyCard true t3ml apply lel card ely hnak)
+	void Reset(Grid * pGrid);	///// new game: cell 1 w 3 lives w 100 health
 	/////////////////////
 
 	void AppendPlayerInfo(string & playersInfo) const; // Appends player's info to the input string, 
