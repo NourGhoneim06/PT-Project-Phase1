@@ -62,6 +62,7 @@ public:
 	bool GetEndGame() const;		 // A getter for endGame data member
 
 	void AdvanceCurrentPlayer();     // Increments the currPlayerNum and if reaches MaxPlayerCount reset to 0 (using %)
+	///TODO: add any needed setter/getter "EXCEPT" ANY setters or getters of "cellList" or "playerList" (Forbidden for class Responsibilities)
 
 	/////////ely defto gdeed
 	Player * GetPlayerInCell(const CellPosition & pos, Player * except) const;	///// btlf 3la el players w trg3 ely f el cell de (8er "except")
