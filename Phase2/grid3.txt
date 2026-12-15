@@ -1,0 +1,11 @@
+10
+1 MOV 7 backward
+2 CRD 20 previous
+3 CEL 31 2
+4 LDR 23 2
+5 SNK 85 3
+6 QUN 50
+7 NYT 66
+8 ROK 90
+9 BNS 57 health 25
+10 DIC 74 extra
