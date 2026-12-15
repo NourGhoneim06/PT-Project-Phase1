@@ -3,6 +3,7 @@
 Card_LDR::Card_LDR(const CellPosition & pos) : NormalCard(pos) // set the cell position of the card
 {
 	cardCode = "LDR"; // set the inherited cardCode data member
+	rows = 1;	///// initialize
 }
 
 Card_LDR::~Card_LDR(void)
@@ -33,8 +34,10 @@ void Card_LDR::Load(ifstream &Infile)
 
 void Card_LDR::SetRows(int rows)
 {
-	///TOODO: Make any needed validations (if any)
-
+	if (rows <= 0) {
+		validInputs = false;		///// el rows lazem > 0
+		rows = 1;
+	}
 	this->rows = rows;
 }
 
@@ -78,9 +81,22 @@ void Card_LDR::Apply(Grid* pGrid, Player* pPlayer)
 
 	// 2- Move the player up the number of "rows"
 	
-	///TODO: Complete the function as described in part 2
+	CellPosition pos = pPlayer->GetCell()->GetCellPosition();
+	int v = pos.VCell() - rows;
+	if (v < 0)
+		v = 0;		///// lw el rows aktr mn el grid y2f 3nd a5er row
 
-
-
+	pPlayer->MoveTo(pGrid, CellPosition(v, pos.HCell()), false);
 
 }
+
+/////////ely defto gdeed
+bool Card_LDR::CanBePlacedAt(Grid * pGrid, const CellPosition & pos)
+{
+	if (!Card::CanBePlacedAt(pGrid, pos))
+		return false;
+	if (pos.VCell() == 0)
+		return false;		///// mamno3 f a5er row (el row ely fo2)
+	return true;
+}
+/////////////////////
