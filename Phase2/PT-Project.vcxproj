@@ -129,6 +129,29 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="Action.cpp" />
+    <ClCompile Include="InputDiceValueAction.cpp" />
+    <ClCompile Include="CardFactory.cpp" />
+    <ClCompile Include="Card_SNK.cpp" />
+    <ClCompile Include="Card_CEL.cpp" />
+    <ClCompile Include="Card_CRD.cpp" />
+    <ClCompile Include="Card_MOV.cpp" />
+    <ClCompile Include="Card_DIC.cpp" />
+    <ClCompile Include="Card_BNS.cpp" />
+    <ClCompile Include="Card_KNG.cpp" />
+    <ClCompile Include="Card_QUN.cpp" />
+    <ClCompile Include="Card_ROK.cpp" />
+    <ClCompile Include="Card_NYT.cpp" />
+    <ClCompile Include="SelectCardAction.cpp" />
+    <ClCompile Include="CopyCardAction.cpp" />
+    <ClCompile Include="PasteCardAction.cpp" />
+    <ClCompile Include="DeleteCardAction.cpp" />
+    <ClCompile Include="MoveCardAction.cpp" />
+    <ClCompile Include="ShuffleCardAction.cpp" />
+    <ClCompile Include="SaveGridAction.cpp" />
+    <ClCompile Include="OpenGridAction.cpp" />
+    <ClCompile Include="NewGameAction.cpp" />
+    <ClCompile Include="SwitchToPlayModeAction.cpp" />
+    <ClCompile Include="SwitchToDesignModeAction.cpp" />
     <ClCompile Include="AddCardAction.cpp" />
     <ClCompile Include="ApplicationManager.cpp" />
     <ClCompile Include="Card.cpp" />
@@ -182,6 +205,29 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Action.h" />
+    <ClInclude Include="InputDiceValueAction.h" />
+    <ClInclude Include="CardFactory.h" />
+    <ClInclude Include="Card_SNK.h" />
+    <ClInclude Include="Card_CEL.h" />
+    <ClInclude Include="Card_CRD.h" />
+    <ClInclude Include="Card_MOV.h" />
+    <ClInclude Include="Card_DIC.h" />
+    <ClInclude Include="Card_BNS.h" />
+    <ClInclude Include="Card_KNG.h" />
+    <ClInclude Include="Card_QUN.h" />
+    <ClInclude Include="Card_ROK.h" />
+    <ClInclude Include="Card_NYT.h" />
+    <ClInclude Include="SelectCardAction.h" />
+    <ClInclude Include="CopyCardAction.h" />
+    <ClInclude Include="PasteCardAction.h" />
+    <ClInclude Include="DeleteCardAction.h" />
+    <ClInclude Include="MoveCardAction.h" />
+    <ClInclude Include="ShuffleCardAction.h" />
+    <ClInclude Include="SaveGridAction.h" />
+    <ClInclude Include="OpenGridAction.h" />
+    <ClInclude Include="NewGameAction.h" />
+    <ClInclude Include="SwitchToPlayModeAction.h" />
+    <ClInclude Include="SwitchToDesignModeAction.h" />
     <ClInclude Include="AddCardAction.h" />
     <ClInclude Include="ApplicationManager.h" />
     <ClInclude Include="Card.h" />
