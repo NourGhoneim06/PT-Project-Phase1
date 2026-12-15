@@ -27,6 +27,7 @@ public:
 
 	void SetLives(int lives);		// A setter for the lives
 	int GetLives() const;			// a getter for the lives
+	///TODO: You can add setters and getters for data members here (if needed)
 
 	/////////ely defto gdeed
 	void SetHealth(int health);		///// bt5ly el health mn 0 l 100
