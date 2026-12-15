@@ -1,0 +1,10 @@
+9
+1 QUN 15
+2 ROK 28
+3 NYT 44
+4 KNG 52
+5 KNG 77
+6 LDR 9 4
+7 SNK 70 5
+8 BNS 36 lives 1
+9 DIC 63 skip
