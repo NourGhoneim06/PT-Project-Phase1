@@ -19,6 +19,14 @@ public:
 
 	virtual bool IsInRange(const CellPosition & cell) const = 0;	///// kol chess card t2ol el cell de f el range bta3ha wala la
 																	////// (mn 8er el cell bta3t el card nfsaha)
+
+	virtual void Apply(Grid* pGrid, Player* pPlayer);	///// el moshtrk: highlight el range w tstna click w ApplyEffect w tsheel el highlight
+
+	virtual void ApplyEffect(Grid* pGrid, Player* pPlayer);	 ///// el asly: tndh ApplyOnPlayer 3la kol player f el range
+															 ////// ROK w NYT by3mlo override 3shan fihom clicks
+
+	virtual void ApplyOnPlayer(Grid* pGrid, Player* pPlayer);	///// asr el card 3la player wa7ed f el range (KNG, QUN)
+
 	/////////////////////
 
 	virtual ~ChessCard();
