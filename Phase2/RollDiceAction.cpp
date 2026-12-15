@@ -16,6 +16,7 @@ void RollDiceAction::ReadActionParameters()
 
 void RollDiceAction::Execute()
 {
+	///TODO: Implement this function as mentioned in the guideline steps (numbered below) below
 	Grid* pGrid = pManager->GetGrid();
 
 	// 1- Check if the Game is ended (Use the GetEndGame() function of pGrid), if yes, make the appropriate action
