@@ -175,3 +175,38 @@ CellPosition Input::GetCellClicked() const
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////// 
+
+/////////ely defto gdeed
+bool Input::GetCellClickedOrQuit(CellPosition & cell) const
+{
+	int x, y;
+	char key;
+	pWind->FlushMouseQueue();
+	pWind->FlushKeyQueue();		///// nms7 ay click aw zorar 2deem
+
+	while (true)
+	{
+		if (pWind->GetKeyPress(key) != NO_KEYPRESS) {
+			if (key == 'q' || key == 'Q')
+				return false;
+		}
+
+		if (pWind->GetMouseClick(x, y) != NO_CLICK)
+		{
+			cell = CellPosition();
+			if (y >= UI.ToolBarHeight && y < (UI.height - UI.StatusBarHeight))
+			{
+				if (cell.SetHCell(x / UI.CellWidth))
+				{
+					if (!cell.SetVCell((y - UI.ToolBarHeight) / UI.CellHeight))
+						cell = CellPosition();
+				}
+			}
+			return true;
+		}
+		Sleep(10);	////// 3shan mn2klsh el cpu
+
+	}
+
+}
+/////////////////////
