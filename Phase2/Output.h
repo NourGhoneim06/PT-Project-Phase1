@@ -17,14 +17,17 @@ private:
 
 	// ========== Some Utility Functions (Private Functions) ==========
 
+	///TODO: IMPLEMENT THE FOLLOWING FUNCTION
 	int GetCellStartX(const CellPosition & cellPos) const;	// Gets the X coordinate
 															// of the upper left corner of the passed cellpos
 															//gets x coordinate of the upper left corner of the passed cellposition
 
+	///TODO: IMPLEMENT THE FOLLOWING FUNCTION
 	int GetCellStartY(const CellPosition & cellPos) const;	// Gets the Y coordinate
 															// of the upper left corner of the passed cellpos
 															//gets y coordinate of the upper left corner of the passed cellposition
 
+	///TODO: COMPLETE THE IMPLEMENTATIN OF THE FOLLOWING FUNCTION
 	void DrawCardCode(const CellPosition & cellPos, string cardCode) const;	// Draws the passed card "code"
 																			// in the passed cellpos
 																			//draws the passed card code in the passed cellposition
@@ -44,16 +47,20 @@ public:
 	void ClearStatusBar() const;	// Clears the status bar by drawing a filled rectangle	//clears the status bar by drawing a filled rectangle
 	void ClearGridArea() const;	    // Draws an empty grid (horizontal and vertical lines with empty cells)	//draws an empty grid (horizontal and vertical lines with empty cells)
 
+	///TODO: COMPLETE THE IMPLEMENTATIN OF THE FOLLOWING FUNCTION
 	void CreateDesignModeToolBar() const;	// Creates the Design mode toolbar with all its menu icons	//creates the design mode toolbar with all its menu icons
 
+	///TODO: COMPLETE THE IMPLEMENTATIN OF THE FOLLOWING FUNCTION
 	void CreatePlayModeToolBar() const;		// Creates the Play mode toolbar with all its menu icons	//creates the play mode toolbar with all its menu icons
 
 	void PrintMessage(string msg) const;	// Prints a message on Status bar	//prints a message on Status bar
 
+	///TODO: COMPLETE THE IMPLEMENTATIN OF THE FOLLOWING FUNCTION
 	void PrintPlayersInfo(string info);		// Prints players' info on the right-side of the toolbar	//prints players info on the right side of the toolbar
 
 	// ========== Game Drawing Functions ==========
 
+	///TODO: COMPLETE THE IMPLEMENTATIN OF THE FOLLOWING FUNCTION	
 	void DrawCell(const CellPosition & cellpos, string cardCode="", bool highlighted=false) const;
 														// Draws Cell Rectangle with Cell Number
 														// and Card Code (if any), cardNum="" means no Card
@@ -61,6 +68,7 @@ public:
 	//draws cell rectangle with cell number and card code (if any), cardNum="" means no card if highlighted, the cell border line changes
 
 
+	///TODO: COMPLETE THE IMPLEMENTATIN OF THE FOLLOWING FUNCTION	
 	void DrawPlayer(const CellPosition & cellPos, int playerNum, color playerColor) const;
 	                                                // Draws "Player Circle" filled with the passed color
 													// "playerNum" parameter is used for locating the circle
