@@ -21,6 +21,8 @@ protected:
 	static int lastID;	  ////// a5er id et3ml (static msh global)
 
 	Card(const Card & other);	///// copy constructor by3ml id gdeed lel nos5a (copy/paste)
+
+	bool validInputs;	 ///// ReadCardInputs t5leeh false lw el user d5l 7aga 8lt
 	/////////////////////
 
 public:
@@ -30,6 +32,7 @@ public:
 	int GetCardID() const;
 	void SetCardID(int id);			   //// mostkhdma fel open
 	void SetPosition(const CellPosition & pos);	  ///// mostkhdma fel move w el shuffle w el paste
+	bool HasValidInputs() const;
 	/////////////////////
 
 	CellPosition GetPosition() const; // The getter of position
@@ -64,6 +67,9 @@ public:
 
 	/////////ely defto gdeed
 	virtual Card* Clone() const = 0;	///// btrg3 nos5a gdeda mn nfs el no3 (copy/paste) mn 8er dynamic_cast
+
+	virtual bool CanBePlacedAt(Grid * pGrid, const CellPosition & pos);	///// el card ynf3 tt7t f el cell de?
+																		////// el asly: cell valid w msh 1 w msh 99, w el cards ely leha shroot t3ml override
 	/////////////////////
 
 	virtual ~Card(); // A Virtual Destructor
