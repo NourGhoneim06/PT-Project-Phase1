@@ -39,7 +39,7 @@ Grid::Grid(Input * pInput, Output * pOutput) : pInput(pInput), pOutput(pOutput) 
 // ========= Adding or Removing Cards to Cells =========
 
 
-bool Grid::AddCardToCell(Card * pNewCard)
+bool Grid::AddCardToCell(Card * pNewCard)  ///TODO: think if any validation is needed
 {
 	if (pNewCard == nullptr)
 		return false;		///// validation: msh hn3ml 7aga b card null
