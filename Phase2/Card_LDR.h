@@ -25,6 +25,7 @@ public:
 	virtual Card* Clone() const;
 	virtual void Save(ofstream &OutFile);	///// ID LDR CellNum rows
 	virtual void Load(ifstream &Infile);	///// by2ra el rows bs
+	virtual bool CanBePlacedAt(Grid * pGrid, const CellPosition & pos);	///// msh f a5er row
 	/////////////////////
 
 	virtual ~Card_LDR(); // A Virtual Destructor
