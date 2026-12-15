@@ -6,11 +6,13 @@
 #include "Input.h"
 #include "Output.h"
 #include "CellPosition.h"
+#include <fstream>		///// SaveAll
 
 // forward declarations (the includes are in the cpp)
 class Cell;
 class Card;
 class Player;
+class ChessCard;	///// el chess range
 
 class Grid
 {
@@ -28,6 +30,8 @@ class Grid
 	Card * clipboard;	   // This is used in general in copy/cut/paste card (should be set in copy/cut and got in paste)
 
 	bool endGame;	       // A boolean indicating if the Game is ended or not (a player reaches the end cell of the grid or not)
+
+	Card * selectedCard;   ///// el card ely et3mlha select (copy/delete/move/shuffle bysht8lo 3leha)
 
 public:
 
@@ -62,6 +66,32 @@ public:
 	/////////ely defto gdeed
 	Player * GetPlayerInCell(const CellPosition & pos, Player * except) const;	///// btlf 3la el players w trg3 ely f el cell de (8er "except")
 																				////// lw mfee4 trg3 nullptr (mostkhdma fel collision)
+
+	void SetSelectedCard(Card * pCard);
+	Card * GetSelectedCard() const;
+
+	void SetCurrentPlayer(int playerNum);	///// new game btrg3o 0
+
+	Card * GetCardAt(const CellPosition & pos) const;	///// el card ely f cell (msh el cellList kolha)
+	void SetCellHighlight(const CellPosition & pos, bool highlighted);
+
+	// ========= Functions that only loop on cellList / playerList and call functions =========
+
+	int CountCards() const;							 ///// 3dd el cards (awel str fel file)
+	int CountCardsOfCode(string code) const;		 ///// el KNG m7tagaha (max 2)
+	void SaveAll(ofstream & OutFile) const;			 ///// btndh Save() bta3t kol card
+	void ClearAllCards();							 ///// el open: tms7 kol el cards
+
+	Card * GetNextCard(const CellPosition & pos) const;	 ///// awel card b3d el cell de (CRD)
+	Card * GetPrevCard(const CellPosition & pos) const;	 ///// awel card 2bl el cell de (CRD)
+
+	void HighlightRange(ChessCard * pChess, bool highlighted);	///// t3ml highlight l kol cells el range
+	void ApplyToPlayersInRange(ChessCard * pChess);			///// btndh ApplyOnPlayer lkol player f el range
+	bool AnyPlayerInRange(ChessCard * pChess) const;
+
+	void ResetAllPlayers();		///// btndh Reset() lkol player
+	void ClearAllHighlights();
+	void DrawCellsAndPlayers() const;	///// trsm kol el cells w b3dha el players
 	/////////////////////
 
 	// ========= Other Getters =========
