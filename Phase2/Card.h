@@ -45,6 +45,7 @@ public:
 	                                                  // It is not a virtual function, because same implementation for any Card Type
 
 	// ============ Virtual Functions ============
+	///TODO: For each of the following virtual functions, decide if it should be [ pure ] virtual or not
 
 	virtual void ReadCardInputs(Grid * pGrid);   // It reads the "design-mode" parameters specific for each Card Type
 	                                             // It is a virtual function (implementation depends on Card Type)
@@ -56,6 +57,7 @@ public:
 
 	// The following functions are examples of what should be supported by the Card class
 	// They should be overridden appropriately by each inherited class
+	///TODO: Decide the parameters that you should pass to each function ====	
 
 	virtual void Save(ofstream &OutFile);	// Saves the GameObject parameters to the file
 	///// msh pure: el card bt save "ID Code CellNum" w kol card t3ml override w tzwd el inputs bta3tha w endl
