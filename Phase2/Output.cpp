@@ -89,6 +89,7 @@ Input* Output::CreateInput() const
 
 int Output::GetCellStartX(const CellPosition & cellPos) const
 {
+	///TODO: implement the following function as described in Output.h file
 
 	// Hint: use HCell of the passed cellPos and UI.CellWidth
 
@@ -99,6 +100,7 @@ int Output::GetCellStartX(const CellPosition & cellPos) const
 
 int Output::GetCellStartY(const CellPosition & cellPos) const
 {
+	///TODO: implement the following function as described in Output.h file
 
 	// Hint: use VCell of the passed cellPos, UI.CellHeight, and UI.ToolBarHeight
 
@@ -120,6 +122,7 @@ void Output::DrawCardCode(const CellPosition & cellPos, string cardCode) const
 	//nset pen w el font 2bl el drawing bta3t el string 3ala el window
 	pWind->SetPen(UI.CellNumColor);
 	pWind->SetFont(UI.CardCodeFont, BOLD , BY_NAME, "Comic Sans MS");
+	///TODO: Draw the string of cardCode in the location (x,y) - one line of code
 
 	pWind->DrawString(x, y, cardCode);
 
@@ -183,6 +186,7 @@ void Output::CreateDesignModeToolBar() const
 	MenuItemImages[ITM_ADD_CARD] = "images\\Menu_Card.jpg";
 	MenuItemImages[ITM_EXIT] = "images\\Menu_Exit.jpg";
 	MenuItemImages[ITM_SWITCH_TO_PLAY_MODE] = "images\\Menu_SwitchToGame.jpg";
+	///TODO: Prepare images for each menu item and add it to the list
 
 	MenuItemImages[ITM_SELECT_CARD] = "images\\Menu_SelectCard.jpg";
 	MenuItemImages[ITM_COPY_CARD] = "images\\Menu_CopyCard.jpg";
@@ -218,6 +222,7 @@ void Output::CreatePlayModeToolBar() const
 	string MenuItemImages[PLAY_ITM_COUNT];
 	MenuItemImages[ITM_ROLL_DICE] = "images\\Menu_Dice.jpg";
 	MenuItemImages[ITM_SWITCH_TO_DESIGN_MODE] = "images\\Menu_SwitchToGrid.jpg";
+	///TODO: Prepare images for each menu item and add it to the list
 
 	MenuItemImages[ITM_INPUT_DICE_VALUE] = "images\\Menu_InputDice.jpg";
 	MenuItemImages[ITM_NEW_GAME] = "images\\Menu_NewGame.jpg";
@@ -245,6 +250,7 @@ void Output::PrintMessage(string msg) const	//Prints a message on status bar
 
 void Output::PrintPlayersInfo(string info)
 {
+	///TODO: Clear what was written on the toolbar
 
 	// Hint: call the output function that clears the play mode toolbar
 	CreatePlayModeToolBar();
@@ -256,6 +262,7 @@ void Output::PrintPlayersInfo(string info)
 	int w=0, h=0;
 
 
+	///TODO: Calculate the Width and Height of the string if drawn using the current font 
 	// Hint: (Use GetStringSize() window function on variable: info)
 	pWind->GetStringSize(w, h, info);
 
@@ -264,6 +271,7 @@ void Output::PrintPlayersInfo(string info)
 	int y = (UI.ToolBarHeight - h) / 2; 	//fe el nos of the toolbar height
 
 
+	///TODO: Draw the string "info" in the specified location (x, y)
 	pWind->DrawString(x, y, info);
 }
 
@@ -300,17 +308,21 @@ if(cellPos.IsValidCell() == false){
 		pWind->SetBrush(UI.CellColor_NoCard);
 	}
 
+	///TODO: in the next line, or || the other chess card codes: "QUN", etc.
 	else if (cardCode == "KNG" || cardCode == "QUN" || cardCode == "ROK" || cardCode == "NYT"){
+		///TODO: set brush with UI.CellColor_HasChessCard
 		pWind->SetBrush(UI.CellColor_HasChessCard);
 	}
 
 	else {
 		//normal card
+		///TODO: set brush with UI.CellColor_HasNormCard
 		pWind->SetBrush(UI.CellColor_HasNormCard);
 	}
 
 
 
+	///TODO: Draw the Cell Rectangle using the appropriate coordinates
 	// Hint: Calculate the coordinates using: cellStartX, cellStartY, UI.CellWidth, UI.CellHeight
 	pWind->DrawRectangle(cellStartX, cellStartY, cellStartX + UI.CellWidth, cellStartY + UI.CellHeight);
 
@@ -321,6 +333,7 @@ if(cellPos.IsValidCell() == false){
 	pWind->SetFont(UI.CellNumFont, BOLD , BY_NAME, "Verdana");
 
 	int w=0, h=0;
+	///TODO: Get the Width and Height of the Cell Number if written using the current font 
 
 
 	// Hint: (Use GetIntegerSize() window function on variable: cellNum)
@@ -333,6 +346,7 @@ if(cellPos.IsValidCell() == false){
 	int y = cellStartY + (UI.CellHeight - h - 1); 
 	//space 1 from the end of the cell height, "- h" 3shan x is for the start point of cell num (num's upper corner)
 
+	///TODO: Draw the Integer cellNum in the x and y location
 	pWind->DrawInteger(x, y, cellNum);
 
 
@@ -350,6 +364,7 @@ void Output::DrawPlayer(const CellPosition & cellPos, int playerNum, color playe
 {
 
 
+	///TODO: Validate the playerNum, if not valid, return; out of the function
 	// Hint: use the MaxPlayerCount and check the correct range of playerNum
 	if (playerNum < 0 || playerNum >= MaxPlayerCount){
 		return;
@@ -387,6 +402,7 @@ if (cellPos.IsValidCell() == false){
 
 
 
+	///TODO: Draw the player Circle of "radius" in center point (x,y) 
 	// Hint: first set the pen and brush with playerColor before draw the circle (3 lines of code)
 	pWind->SetPen(playerColor);
 	pWind->SetBrush(playerColor);
