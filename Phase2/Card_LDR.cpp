@@ -34,6 +34,7 @@ void Card_LDR::Load(ifstream &Infile)
 
 void Card_LDR::SetRows(int rows)
 {
+	///TOODO: Make any needed validations (if any)
 	if (rows <= 0) {
 		validInputs = false;		///// el rows lazem > 0
 		rows = 1;
@@ -80,6 +81,7 @@ void Card_LDR::Apply(Grid* pGrid, Player* pPlayer)
 
 
 	// 2- Move the player up the number of "rows"
+	///TODO: Complete the function as described in part 2
 	
 	CellPosition pos = pPlayer->GetCell()->GetCellPosition();
 	int v = pos.VCell() - rows;
