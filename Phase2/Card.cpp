@@ -7,11 +7,12 @@ Card::Card(const CellPosition & pos) // sets the cell position of the Card
 	position = pos; // Sets Position
 	lastID++;
 	cardID = lastID;	////// id gdeed lkol card
+	validInputs = true;
 }
 
 /////////ely defto gdeed
 Card::Card(const Card & other)
-	: position(other.position), cardCode(other.cardCode)
+	: position(other.position), cardCode(other.cardCode), validInputs(other.validInputs)
 {
 	lastID++;
 	cardID = lastID;	///// el nos5a leha id tany msh nfs id el asly
@@ -37,6 +38,11 @@ void Card::SetCardID(int id)
 void Card::SetPosition(const CellPosition & pos)
 {
 	position = pos;
+}
+
+bool Card::HasValidInputs() const
+{
+	return validInputs;
 }
 /////////////////////
 
@@ -87,3 +93,16 @@ void Card::Load(ifstream &Infile)
 Card::~Card()
 {
 }
+
+/////////ely defto gdeed
+bool Card::CanBePlacedAt(Grid * pGrid, const CellPosition & pos)
+{
+	if (!pos.IsValidCell())
+		return false;
+	int n = pos.GetCellNum();
+	if (n == 1 || n == 99)
+		return false;		///// mamno3 cards f cell 1 w cell 99
+	return true;
+
+}
+/////////////////////
