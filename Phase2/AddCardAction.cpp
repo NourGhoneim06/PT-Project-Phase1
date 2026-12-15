@@ -16,6 +16,7 @@ AddCardAction::~AddCardAction()
 
 void AddCardAction::ReadActionParameters()
 {
+	///TODO: Make the needed validations on the read inputs below
 	// 1- Get a Pointer to the Input / Output Interfaces
 	Input * pInput = pManager->GetGrid()->GetInput();
 	Output * pOutput = pManager->GetGrid()->GetOutput();
@@ -45,6 +46,7 @@ void AddCardAction::ReadActionParameters()
 
 void AddCardAction::Execute()
 {
+	///TODO: Make the needed validations on the read inputs below
 	// 1- The first line of any Action Execution is to read its parameter first to set data members
 	ReadActionParameters();
 
@@ -88,6 +90,7 @@ void AddCardAction::Execute()
 	}
 	/////////////////////
 
+	///TODO: Add the remaining else-if-condition cases of other card types
 	// 3- If pCard is correctly set in the if-condition case (i.e. if pCard is pointing to an object -- NOT NULL)
 	if (pCard)
 	{
