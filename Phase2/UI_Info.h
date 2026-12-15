@@ -23,6 +23,7 @@ enum DESIGN_MODE_ITEMS // The items of the Design Mode (you should add more item
 	// If you want to change the menu items order, change the order here
 
 	ITM_ADD_CARD,
+	///TODO: Add more items names here
 //////////////new thing added by AHMED
 
 	ITM_SELECT_CARD,
@@ -47,6 +48,7 @@ enum PLAY_MODE_ITEMS // The items of the Play Mode (you should add more items)
 	// If you want to change the menu items order, change the order here
 
 	ITM_ROLL_DICE,
+	///TODO: Add more items names here
 
 //////////AHMED
 	ITM_INPUT_DICE_VALUE,
@@ -96,6 +98,7 @@ struct UI_Info	// User Interface Info.	//user interface info
 
 	color PlayerColors[MaxPlayerCount];		// Color of each player	//el color bta3 kol player
 
+	///TODO: Add more members if needed
 
 } UI ;	// create a global object UI	//create a global object UI
 
