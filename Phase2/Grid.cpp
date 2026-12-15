@@ -3,6 +3,7 @@
 #include "Cell.h"
 #include "Card.h"
 #include "Player.h"
+#include "ChessCard.h"	///// IsInRange w ApplyOnPlayer
 
 Grid::Grid(Input * pInput, Output * pOutput) : pInput(pInput), pOutput(pOutput) // Initializing pInput, pOutput
 {
@@ -30,14 +31,19 @@ Grid::Grid(Input * pInput, Output * pOutput) : pInput(pInput), pOutput(pOutput) 
 
 	// Initialize endGame with false
 	endGame = false;
+
+	selectedCard = nullptr;		///// lsa mfee4 select
 }
 
 
 // ========= Adding or Removing Cards to Cells =========
 
 
-bool Grid::AddCardToCell(Card * pNewCard)  ///TODO: think if any validation is needed
+bool Grid::AddCardToCell(Card * pNewCard)
 {
+	if (pNewCard == nullptr)
+		return false;		///// validation: msh hn3ml 7aga b card null
+
 	// Get the cell position of pNewCard
 	CellPosition pos = pNewCard->GetPosition();
 
@@ -96,6 +102,8 @@ Output * Grid::GetOutput() const
 void Grid::SetClipboard(Card * pCard) // to be used in copy/cut
 {
 	// you may update slightly in implementation if you want (but without breaking responsibilities)
+	if (clipboard != nullptr && clipboard != pCard)
+		delete clipboard;		///// el copy el gdeed by4eel el 2deem mn el memory
 	clipboard = pCard;
 }
 
@@ -136,13 +144,194 @@ Player * Grid::GetPlayerInCell(const CellPosition & pos, Player * except) const
 	Cell * c1 = cellList[pos.VCell()][pos.HCell()];
 	for (int i = 0; i < MaxPlayerCount;i++)
 	{
-		if (playerList[i] != except && playerList[i]->GetCell() == c1) {
-			return playerList[i];
+		if (playerList[i] != except && !playerList[i]->IsDead() && playerList[i]->GetCell() == c1) {
+			return playerList[i];		///// el mayet 5arg el l3ba f msh bn3ddo
 		}
 	}
 
 	return nullptr;
 
+}
+
+void Grid::SetSelectedCard(Card * pCard)
+{
+	selectedCard = pCard;
+}
+
+Card * Grid::GetSelectedCard() const
+{
+	return selectedCard;
+}
+
+void Grid::SetCurrentPlayer(int playerNum)
+{
+	if (playerNum >= 0 && playerNum < MaxPlayerCount)
+		currPlayerNumber = playerNum;
+}
+
+Card * Grid::GetCardAt(const CellPosition & pos) const
+{
+	if (!pos.IsValidCell())
+		return nullptr;
+	return cellList[pos.VCell()][pos.HCell()]->GetCard();
+}
+
+void Grid::SetCellHighlight(const CellPosition & pos, bool highlighted)
+{
+	if (pos.IsValidCell())
+		cellList[pos.VCell()][pos.HCell()]->SetHighlighted(highlighted);
+}
+
+int Grid::CountCards() const
+{
+	int count = 0;
+	for (int i = NumVerticalCells - 1; i >= 0; i--)
+	{
+		for (int j = 0; j < NumHorizontalCells;j++)
+		{
+			if (cellList[i][j]->GetCard() != nullptr)
+				count++;
+		}
+	}
+	return count;
+}
+
+int Grid::CountCardsOfCode(string code) const
+{
+	int count = 0;
+	for (int i = NumVerticalCells - 1; i >= 0; i--)
+	{
+		for (int j = 0; j < NumHorizontalCells;j++)
+		{
+			Card* c1 = cellList[i][j]->GetCard();
+			if (c1 != nullptr && c1->GetCardCode() == code) {
+				count++;
+			}
+		}
+	}
+	return count;
+
+}
+
+void Grid::SaveAll(ofstream & OutFile) const
+{
+	for (int i = NumVerticalCells - 1; i >= 0; i--)
+	{
+		for (int j = 0; j < NumHorizontalCells;j++)
+		{
+			Card* c1 = cellList[i][j]->GetCard();
+			if (c1 != nullptr)
+				c1->Save(OutFile);		///// virtual: kol card bt-save nfsaha (mfee4 dynamic_cast)
+		}
+	}
+
+}
+
+void Grid::ClearAllCards()
+{
+	for (int i = NumVerticalCells - 1; i >= 0; i--)
+	{
+		for (int j = 0; j < NumHorizontalCells;j++)
+		{
+			delete cellList[i][j]->GetCard();
+			cellList[i][j]->SetCard(nullptr);
+			cellList[i][j]->SetHighlighted(false);
+		}
+	}
+	selectedCard = nullptr;
+
+}
+
+Card * Grid::GetNextCard(const CellPosition & pos) const
+{
+	for (int n = pos.GetCellNum() + 1; n <= NumVerticalCells * NumHorizontalCells;n++)
+	{
+		CellPosition c1(n);
+		Card* card = cellList[c1.VCell()][c1.HCell()]->GetCard();
+		if (card != nullptr)
+			return card;
+	}
+	return nullptr;
+}
+
+Card * Grid::GetPrevCard(const CellPosition & pos) const
+{
+	for (int n = pos.GetCellNum() - 1; n >= 1;n--)
+	{
+		CellPosition c1(n);
+		Card* card = cellList[c1.VCell()][c1.HCell()]->GetCard();
+		if (card != nullptr)
+			return card;
+	}
+	return nullptr;
+
+}
+
+void Grid::HighlightRange(ChessCard * pChess, bool highlighted)
+{
+	for (int i = NumVerticalCells - 1; i >= 0; i--)
+	{
+		for (int j = 0; j < NumHorizontalCells;j++)
+		{
+			if (pChess->IsInRange(cellList[i][j]->GetCellPosition()))
+				cellList[i][j]->SetHighlighted(highlighted);
+		}
+	}
+	DrawCellsAndPlayers();		///// f el play mode el UpdateInterface msh btrsm el cells
+}
+
+void Grid::ApplyToPlayersInRange(ChessCard * pChess)
+{
+	for (int i = 0; i < MaxPlayerCount;i++)
+	{
+		if (!playerList[i]->IsDead() && pChess->IsInRange(playerList[i]->GetCell()->GetCellPosition())) {
+			pChess->ApplyOnPlayer(this, playerList[i]);
+		}
+	}
+
+}
+
+bool Grid::AnyPlayerInRange(ChessCard * pChess) const
+{
+	for (int i = 0; i < MaxPlayerCount;i++)
+	{
+		if (!playerList[i]->IsDead() && pChess->IsInRange(playerList[i]->GetCell()->GetCellPosition()))
+			return true;
+	}
+	return false;
+}
+
+void Grid::ResetAllPlayers()
+{
+	for (int i = 0; i < MaxPlayerCount;i++)
+	{
+		playerList[i]->Reset(this);
+	}
+}
+
+void Grid::ClearAllHighlights()
+{
+	for (int i = NumVerticalCells - 1; i >= 0; i--)
+	{
+		for (int j = 0; j < NumHorizontalCells;j++)
+			cellList[i][j]->SetHighlighted(false);
+	}
+
+}
+
+void Grid::DrawCellsAndPlayers() const
+{
+	for (int i = NumVerticalCells - 1; i >= 0; i--)
+	{
+		for (int j = 0; j < NumHorizontalCells;j++)
+		{
+			cellList[i][j]->Draw(pOutput);
+		}
+	}
+	for (int i = 0; i < MaxPlayerCount;i++)
+	{
+		playerList[i]->Draw(pOutput);
+	}
 }
 /////////////////////
 
@@ -202,11 +391,14 @@ Grid::~Grid()
 	delete pInput;
 	delete pOutput;
 
+	delete clipboard;	///// el exit lazem yms7 kol el memory
+
 	// Deallocate the Cell Card of the cellList
-	for (int i = NumVerticalCells-1; i >= 0 ; i--) 
+	for (int i = NumVerticalCells-1; i >= 0 ; i--)
 	{
-		for (int j = 0; j < NumHorizontalCells; j++) 
+		for (int j = 0; j < NumHorizontalCells; j++)
 		{
+			delete cellList[i][j]->GetCard();	///// el card ely f el cell
 			delete cellList[i][j];
 		}
 	}
